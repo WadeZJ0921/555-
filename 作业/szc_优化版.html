@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>花小钱，过好大学生活 - 平价护肤篇 - 优化版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0ec 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 浮动背景图案效果 */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.08;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FF6B8B 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 0s;
+            animation-duration: 15s;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #FFD166 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 2s;
+            animation-duration: 18s;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #22C55E 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 4s;
+            animation-duration: 22s;
+        }
+        
+        .floating-element:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, #3B82F6 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 6s;
+            animation-duration: 20s;
+        }
+        
+        .floating-element:nth-child(5) {
+            top: 50%;
+            left: 5%;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #a8e6cf 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 8s;
+            animation-duration: 25s;
+        }
+        
+        .floating-element:nth-child(6) {
+            top: 40%;
+            right: 8%;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ffd3b6 0%, transparent 70%);
+            border-radius: 50%;
+            animation-delay: 10s;
+            animation-duration: 17s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.08;
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+                opacity: 0.12;
+            }
+            50% {
+                transform: translateY(10px) rotate(180deg);
+                opacity: 0.08;
+            }
+            75% {
+                transform: translateY(-15px) rotate(270deg);
+                opacity: 0.12;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            color: #FF6B8B;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 18px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.08);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #FF6B8B;
+            color: white;
+            border-color: #FF6B8B;
+            transform: translateY(-2px);
+        }
+        
+        .sort-select {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: auto;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.08);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+            will-change: transform;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) !important;
+            box-shadow: 0 25px 50px rgba(255, 107, 139, 0.2) !important;
+        }
+        
+        .product-card.loading-animation {
+            transform: translateY(20px);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        
+        .product-header {
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(135deg, #FF6B8B 0%, #FFD166 100%);
+            color: white;
+        }
+        
+        .product-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+        
+        .product-rating {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-content {
+            display: flex;
+            min-height: 280px;
+        }
+        
+        .pain-point {
+            flex: 1;
+            background: #FF6B8B;
+            color: white;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .solution {
+            flex: 1;
+            background: #FFD166;
+            color: white;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 25px;
+            height: 25px;
+            background: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .pain-point .section-title::before {
+            content: '痛';
+            color: #FF6B8B;
+        }
+        
+        .solution .section-title::before {
+            content: '解';
+            color: #FFD166;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+            line-height: 1;
+        }
+        
+        .pain-point li::before {
+            color: #FFE5EC;
+        }
+        
+        .solution li::before {
+            color: white;
+        }
+        
+        .product-actions {
+            padding: 20px;
+            background: #f8f9fa;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #FF6B8B;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #e55a7a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #FF6B8B;
+            border: 2px solid #FF6B8B;
+        }
+        
+        .btn-secondary:hover {
+            background: #FF6B8B;
+            color: white;
+        }
+        
+        .expand-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .expand-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        
+        .product-card.expanded .product-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .product-card:not(.expanded) .product-content {
+            max-height: 280px;
+            overflow: hidden;
+        }
+        
+        /* 桌面端2行3列布局优化 */
+        @media (min-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .product-content {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .product-card:not(.expanded) .product-content {
+                max-height: none;
+                overflow: visible;
+            }
+            
+            .product-card.expanded .product-content {
+                max-height: none;
+                overflow: visible;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .filter-bar {
+                justify-content: center;
+            }
+            
+            .sort-select {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .product-header {
+                padding: 15px;
+            }
+            
+            .product-name {
+                font-size: 20px;
+            }
+            
+            .pain-point, .solution {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .product-grid {
+                gap: 20px;
+            }
+        }
+        
+        /* 无障碍访问优化 */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        *:focus {
+            outline: 2px solid #FF6B8B;
+            outline-offset: 2px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <base target="_blank">
+</head>
+<body>
+    <!-- 用户信息栏 -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); display: flex; align-items: center; gap: 15px;">
+        <span style="color: #4a5568; font-weight: 600;">👤 已登录</span>
+        <button onclick="logout()" style="padding: 6px 12px; background: linear-gradient(45deg, #ef4444, #dc2626); color: white; border: none; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">退出登录</button>
+    </div>
+
+    <!-- 浮动背景元素 -->
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
+    <div class="container">
+        <nav class="mobile-nav" style="background: white; padding: 15px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(255, 107, 139, 0.1);">
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px;">
+                <a href="1.html" onclick="navigateToPage('1.html'); return false;" style="padding: 8px 16px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 20px; font-size: 14px; font-weight: 600;">🏠 首页</a>
+                <a href="szc_优化版.html" onclick="navigateToPage('szc_优化版.html'); return false;" style="padding: 8px 16px; background: linear-gradient(45deg, #ff6b8b, #ff8e53); color: white; text-decoration: none; border-radius: 20px; font-size: 14px; font-weight: 600;">🧴 护肤</a>
+                <a href="zkq122_优化版.html" onclick="navigateToPage('zkq122_优化版.html'); return false;" style="padding: 8px 16px; background: linear-gradient(45deg, #3b82f6, #06b6d4); color: white; text-decoration: none; border-radius: 20px; font-size: 14px; font-weight: 600;">📚 学习</a>
+                <a href="郑凯骏122_优化版.html" onclick="navigateToPage('郑凯骏122_优化版.html'); return false;" style="padding: 8px 16px; background: linear-gradient(45deg, #10b981, #14b8a6); color: white; text-decoration: none; border-radius: 20px; font-size: 14px; font-weight: 600;">🏠 宿舍</a>
+            </div>
+        </nav>
+        
+        <header class="header" role="banner">
+            <h1>平价护肤</h1>
+            <p> | 成分党必看 | 学生党无压力</p>
+        </header>
+        
+        <nav class="filter-bar" role="navigation" aria-label="产品筛选">
+            <button class="filter-btn active" data-category="all" aria-pressed="true">全部</button>
+            <button class="filter-btn" data-category="cleansing" aria-pressed="false">清洁护理</button>
+            <button class="filter-btn" data-category="moisturizing" aria-pressed="false">保湿滋润</button>
+            <button class="filter-btn" data-category="protection" aria-pressed="false">防护修护</button>
+            <select class="sort-select" aria-label="排序方式">
+                <option value="default">默认排序</option>
+                <option value="price-low">价格从低到高</option>
+                <option value="price-high">价格从高到低</option>
+                <option value="rating">评分最高</option>
+            </select>
+        </nav>
+        
+        <main class="product-grid" role="main">
+            <article class="product-card" data-category="moisturizing" data-price="39.9" data-rating="4.7">
+                <button class="expand-btn" aria-label="展开/收起详情" tabindex="0">
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div class="product-header">
+                    <h2 class="product-name">保湿修护爽肤水</h2>
+                    <div class="product-price">¥39.9</div>
+                    <div class="product-rating">⭐ 4.7分</div>
+                </div>
+                <div class="product-image">
+                    <img src="1.png" alt="保湿修护爽肤水产品图" loading="lazy">
+                </div>
+                <div class="product-content">
+                    <section class="pain-point">
+                        <h3 class="section-title">痛点</h3>
+                        <ul>
+                            <li>皮肤干燥缺水，起皮卡粉</li>
+                            <li>敏感肌容易泛红不适</li>
+                            <li>补水效果不持久</li>
+                            <li>爽肤水黏腻不吸收</li>
+                        </ul>
+                    </section>
+                    <section class="solution">
+                        <h3 class="section-title">解决方案</h3>
+                        <ul>
+                            <li>核心透明质酸+泛醇，深层锁水</li>
+                            <li>温和配方，敏感肌适用</li>
+                            <li>长效保湿技术，持久水润</li>
+                            <li>清爽质地，快速吸收不黏腻</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary" onclick="handlePurchase('保湿修护爽肤水')">立即购买</button>
+                    <button class="btn btn-secondary" onclick="handleDetails('保湿修护爽肤水')">查看详情</button>
+                </div>
+            </article>
+            
+            <article class="product-card" data-category="moisturizing" data-price="59.9" data-rating="4.8">
+                <button class="expand-btn" aria-label="展开/收起详情" tabindex="0">
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div class="product-header">
+                    <h2 class="product-name">轻润锁水面霜</h2>
+                    <div class="product-price">¥59.9</div>
+                    <div class="product-rating">⭐ 4.8分</div>
+                </div>
+                <div class="product-image">
+                    <img src="2.png" alt="轻润锁水面霜产品图" loading="lazy">
+                </div>
+                <div class="product-content">
+                    <section class="pain-point">
+                        <h3 class="section-title">痛点</h3>
+                        <ul>
+                            <li>皮肤屏障受损，容易敏感</li>
+                            <li>面霜厚重，容易闷痘</li>
+                            <li>保湿效果差，秋冬干燥</li>
+                            <li>油腻质地，不舒适</li>
+                        </ul>
+                    </section>
+                    <section class="solution">
+                        <h3 class="section-title">解决方案</h3>
+                        <ul>
+                            <li>神经酰胺+角鲨烷，强韧屏障</li>
+                            <li>冰淇淋质地，轻薄不闷痘</li>
+                            <li>长效锁水，秋冬保湿刚好</li>
+                            <li>快速吸收，清爽舒适</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary" onclick="handlePurchase('轻润锁水面霜')">立即购买</button>
+                    <button class="btn btn-secondary" onclick="handleDetails('轻润锁水面霜')">查看详情</button>
+                </div>
+            </article>
+            
+            <article class="product-card" data-category="protection" data-price="79.9" data-rating="4.9">
+                <button class="expand-btn" aria-label="展开/收起详情" tabindex="0">
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div class="product-header">
+                    <h2 class="product-name">SPF50+清爽防晒</h2>
+                    <div class="product-price">¥79.9</div>
+                    <div class="product-rating">⭐ 4.9分</div>
+                </div>
+                <div class="product-image">
+                    <img src="3.png" alt="SPF50+清爽防晒产品图" loading="lazy">
+                </div>
+                <div class="product-content">
+                    <section class="pain-point">
+                        <h3 class="section-title">痛点</h3>
+                        <ul>
+                            <li>防晒油腻，容易长痘</li>
+                            <li>泛白严重，影响美观</li>
+                            <li>防晒力度不够，容易晒黑</li>
+                            <li>防水防汗效果差</li>
+                        </ul>
+                    </section>
+                    <section class="solution">
+                        <h3 class="section-title">解决方案</h3>
+                        <ul>
+                            <li>氧化锌+植物提取物，温和防晒</li>
+                            <li>清爽配方，不油腻不闷痘</li>
+                            <li>SPF50+高倍防晒，有效防护</li>
+                            <li>成膜快不泛白，防水防汗</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary" onclick="handlePurchase('SPF50+清爽防晒')">立即购买</button>
+                    <button class="btn btn-secondary" onclick="handleDetails('SPF50+清爽防晒')">查看详情</button>
+                </div>
+            </article>
+            
+            <article class="product-card" data-category="cleansing" data-price="49.9" data-rating="4.6">
+                <button class="expand-btn" aria-label="展开/收起详情" tabindex="0">
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div class="product-header">
+                    <h2 class="product-name">氨基酸洁面乳</h2>
+                    <div class="product-price">¥49.9</div>
+                    <div class="product-rating">⭐ 4.6分</div>
+                </div>
+                <div class="product-image">
+                    <img src="4.png" alt="氨基酸洁面乳产品图" loading="lazy">
+                </div>
+                <div class="product-content">
+                    <section class="pain-point">
+                        <h3 class="section-title">痛点</h3>
+                        <ul>
+                            <li>清洁力过强，破坏屏障</li>
+                            <li>洗后紧绷干燥</li>
+                            <li>泡沫不足，清洁不彻底</li>
+                            <li>刺激成分，敏感肌不适</li>
+                        </ul>
+                    </section>
+                    <section class="solution">
+                        <h3 class="section-title">解决方案</h3>
+                        <ul>
+                            <li>氨基酸表活+积雪草，温和清洁</li>
+                            <li>清洁不紧绷，保持水润</li>
+                            <li>泡沫绵密柔软，清洁彻底</li>
+                            <li>无刺激配方，敏感肌友好</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary" onclick="handlePurchase('氨基酸洁面乳')">立即购买</button>
+                    <button class="btn btn-secondary" onclick="handleDetails('氨基酸洁面乳')">查看详情</button>
+                </div>
+            </article>
+            
+            <article class="product-card" data-category="protection" data-price="89.9" data-rating="4.8">
+                <button class="expand-btn" aria-label="展开/收起详情" tabindex="0">
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div class="product-header">
+                    <h2 class="product-name">舒缓修护精华液</h2>
+                    <div class="product-price">¥89.9</div>
+                    <div class="product-rating">⭐ 4.8分</div>
+                </div>
+                <div class="product-image">
+                    <img src="5.jpg" alt="舒缓修护精华液产品图" loading="lazy">
+                </div>
+                <div class="product-content">
+                    <section class="pain-point">
+                        <h3 class="section-title">痛点</h3>
+                        <ul>
+                            <li>熬夜后皮肤暗沉无光</li>
+                            <li>泛红敏感，状态不稳定</li>
+                            <li>精华黏腻，不吸收</li>
+                            <li>修护效果不明显</li>
+                        </ul>
+                    </section>
+                    <section class="solution">
+                        <h3 class="section-title">解决方案</h3>
+                        <ul>
+                            <li>B5+积雪草提取物，修护泛红</li>
+                            <li>熬夜急救，改善暗沉</li>
+                            <li>质地清爽不黏腻，快速吸收</li>
+                            <li>舒缓维稳，敏感肌适用</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary" onclick="handlePurchase('舒缓修护精华液')">立即购买</button>
+                    <button class="btn btn-secondary" onclick="handleDetails('舒缓修护精华液')">查看详情</button>
+                </div>
+            </article>
+            
+            <article class="product-card" data-category="moisturizing" data-price="69.9" data-rating="4.5">
+                <button class="expand-btn" aria-label="展开/收起详情" tabindex="0">
+                    <span aria-hidden="true">+</span>
+                </button>
+                <div class="product-header">
+                    <h2 class="product-name">滋润保湿身体乳</h2>
+                    <div class="product-price">¥69.9</div>
+                    <div class="product-rating">⭐ 4.5分</div>
+                </div>
+                <div class="product-image">
+                    <img src="6.jpg" alt="滋润保湿身体乳产品图" loading="lazy">
+                </div>
+                <div class="product-content">
+                    <section class="pain-point">
+                        <h3 class="section-title">痛点</h3>
+                        <ul>
+                            <li>身体皮肤干燥起皮</li>
+                            <li>身体乳油腻，粘睡衣</li>
+                            <li>保湿效果不持久</li>
+                            <li>香味过于浓烈刺鼻</li>
+                        </ul>
+                    </section>
+                    <section class="solution">
+                        <h3 class="section-title">解决方案</h3>
+                        <ul>
+                            <li>乳木果油+维生素E，长效滋润</li>
+                            <li>吸收快不粘睡衣，清爽舒适</li>
+                            <li>持久保湿，告别干皮</li>
+                            <li>清新淡香，自然怡人</li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary" onclick="handlePurchase('滋润保湿身体乳')">立即购买</button>
+                    <button class="btn btn-secondary" onclick="handleDetails('滋润保湿身体乳')">查看详情</button>
+                </div>
+            </article>
+        </main>
+        
+        <footer style="text-align: center; margin-top: 50px; padding: 30px 0;">
+            <a href="1.html" class="back-btn" onclick="navigateToPage('1.html'); return false;" style="
+                display: inline-flex;
+                align-items: center;
+                padding: 12px 24px;
+                background: linear-gradient(45deg, #FF6B8B, #FFD166);
+                color: white;
+                text-decoration: none;
+                border-radius: 25px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(255, 107, 139, 0.3);
+                font-size: 16px;
+            ">
+                <i class="fa-solid fa-arrow-left" style="margin-right: 8px;"></i>
+                返回首页
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        // 筛选功能
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        const sortSelect = document.querySelector('.sort-select');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // 更新按钮状态
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-pressed', 'false');
+                });
+                this.classList.add('active');
+                this.setAttribute('aria-pressed', 'true');
+                
+                // 筛选产品
+                const category = this.dataset.category;
+                filterProducts(category);
+            });
+        });
+        
+        function filterProducts(category) {
+            productCards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    // 添加淡入动画
+                    card.style.animation = 'fadeIn 0.5s ease-in';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // 排序功能
+        sortSelect.addEventListener('change', function() {
+            const sortValue = this.value;
+            sortProducts(sortValue);
+        });
+        
+        function sortProducts(sortType) {
+            const grid = document.querySelector('.product-grid');
+            const cards = Array.from(productCards);
+            
+            cards.sort((a, b) => {
+                switch(sortType) {
+                    case 'price-low':
+                        return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                    case 'price-high':
+                        return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                    case 'rating':
+                        return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+                    default:
+                        return 0;
+                }
+            });
+            
+            // 重新排列DOM
+            cards.forEach(card => grid.appendChild(card));
+        }
+        
+        // 展开/收起功能
+        const expandButtons = document.querySelectorAll('.expand-btn');
+        
+        expandButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.product-card');
+                const icon = this.querySelector('span');
+                
+                card.classList.toggle('expanded');
+                icon.textContent = card.classList.contains('expanded') ? '−' : '+';
+                
+                // 更新aria-label
+                const isExpanded = card.classList.contains('expanded');
+                this.setAttribute('aria-label', isExpanded ? '收起详情' : '展开详情');
+            });
+            
+            // 键盘支持
+            button.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+        
+        // 购买按钮处理
+        function handlePurchase(productName) {
+            // 模拟购买行为
+            showNotification(`正在跳转到 ${productName} 的购买页面...`);
+            // 实际项目中这里会跳转到购买页面
+            setTimeout(() => {
+                console.log(`购买 ${productName}`);
+            }, 1000);
+        }
+        
+        // 详情按钮处理
+        function handleDetails(productName) {
+            showNotification(`正在加载 ${productName} 的详细信息...`);
+            // 实际项目中这里会跳转到详情页面或显示模态框
+            setTimeout(() => {
+                console.log(`查看 ${productName} 详情`);
+            }, 1000);
+        }
+        
+        // 通知功能
+        function showNotification(message) {
+            // 创建通知元素
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #FF6B8B;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: slideIn 0.3s ease-out;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // 3秒后自动移除
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // 添加动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加加载完成的视觉反馈
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease-in';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // 页面加载动画效果（保留原版的特色）
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.classList.add('loading-animation');
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.classList.remove('loading-animation');
+                }, 100 * index);
+            });
+        });
+
+        // 检查登录状态
+        function checkLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                // 未登录，跳转到登录页
+                navigateToPage('登录.html');
+                return false;
+            }
+            return true;
+        }
+
+        // 退出登录
+        function logout() {
+            sessionStorage.removeItem('isLoggedIn');
+            navigateToPage('登录.html');
+        }
+
+        // 强制跳转函数，解决手机端跳转问题
+        function navigateToPage(filename) {
+            // 如果不是登录页，检查登录状态
+            if (filename !== '登录.html' && !checkLoginStatus()) {
+                return;
+            }
+            
+            try {
+                window.location.href = filename;
+            } catch (e) {
+                try {
+                    window.open(filename, '_self');
+                } catch (e2) {
+                    try {
+                        window.location.replace(filename);
+                    } catch (e3) {
+                        const currentPath = window.location.pathname;
+                        const pathParts = currentPath.split('/');
+                        pathParts[pathParts.length - 1] = filename;
+                        const newPath = pathParts.join('/');
+                        window.location.href = newPath;
+                    }
+                }
+            }
+        }
+
+        // 为所有链接添加点击事件监听
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面加载时检查登录状态
+            if (!checkLoginStatus()) {
+                return;
+            }
+
+            const links = document.querySelectorAll('a[href$=".html"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    navigateToPage(href);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

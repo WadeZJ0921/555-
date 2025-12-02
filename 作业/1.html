@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学生活好物推荐 - 首页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; font-size: 2em; }
+        .shape:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; font-size: 1.5em; }
+        .shape:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 2s; font-size: 1.8em; }
+        .shape:nth-child(4) { bottom: 30%; right: 20%; animation-delay: 3s; font-size: 2.2em; }
+        .shape:nth-child(5) { top: 50%; left: 50%; animation-delay: 4s; font-size: 1.6em; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            font-size: 1.2em;
+            color: #718096;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .skincare { border-top: 5px solid #ff6b8b; }
+        .skincare .category-icon { color: #ff6b8b; }
+
+        .study { border-top: 5px solid #3b82f6; }
+        .study .category-icon { color: #3b82f6; }
+
+        .dorm { border-top: 5px solid #10b981; }
+        .dorm .category-icon { color: #10b981; }
+
+        .category-title {
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2d3748;
+        }
+
+        .category-description {
+            font-size: 1.1em;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #718096;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-item i {
+            color: #48bb78;
+            margin-right: 12px;
+            font-size: 1.1em;
+        }
+
+        .explore-btn {
+            width: 100%;
+            padding: 18px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .explore-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .explore-btn:hover::before {
+            left: 100%;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .skincare .explore-btn {
+            background: linear-gradient(45deg, #ff6b8b, #ff8e53);
+        }
+
+        .skincare .explore-btn:hover {
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.4);
+        }
+
+        .study .explore-btn {
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+        }
+
+        .study .explore-btn:hover {
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .dorm .explore-btn {
+            background: linear-gradient(45deg, #10b981, #14b8a6);
+        }
+
+        .dorm .explore-btn:hover {
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-title {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 1.2em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.5em; }
+            .subtitle { font-size: 1.4em; }
+            .categories-grid { grid-template-columns: 1fr; gap: 30px; }
+            .category-card { padding: 30px 20px; }
+            .category-title { font-size: 1.8em; }
+            .header { padding: 40px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape">🎓</div>
+        <div class="shape">📚</div>
+        <div class="shape">💄</div>
+        <div class="shape">🏠</div>
+        <div class="shape">✨</div>
+    </div>
+
+    <!-- 用户信息栏 -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); display: flex; align-items: center; gap: 15px;">
+        <span style="color: #4a5568; font-weight: 600;">👤 已登录</span>
+        <button onclick="logout()" style="padding: 6px 12px; background: linear-gradient(45deg, #ef4444, #dc2626); color: white; border: none; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">退出登录</button>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">大学生活好物推荐</h1>
+            <p class="subtitle">花小钱，过好大学生活</p>
+            <p class="intro">
+                为大学生精心挑选的高性价比好物，涵盖护肤美妆、学习用品、宿舍神器三大类别。
+                每一件商品都经过严格筛选，确保质量与价格的双重优势，让学生党轻松享受品质生活。
+            </p>
+        </header>
+
+        <div class="categories-grid">
+            <!-- 平价护肤 -->
+            <div class="category-card skincare">
+                <span class="category-icon">🧴</span>
+                <h2 class="category-title">平价护肤</h2>
+                <p class="category-description">
+                    学生党专属护肤方案，温和有效不伤钱包
+                </p>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        保湿修护爽肤水(¥39.9) - 透明质酸+泛醇深层锁水
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        轻润锁水面霜(¥59.9) - 神经酰胺强韧屏障
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        SPF50+清爽防晒(¥79.9) - 氧化锌温和防晒
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        氨基酸洁面乳(¥49.9) - 积雪草温和清洁
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        舒缓修护精华液(¥89.9) - B5+积雪草修护泛红
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        滋润保湿身体乳(¥69.9) - 乳木果油长效滋润
+                    </li>
+                </ul>
+                <a href="szc_优化版.html" class="explore-btn" onclick="navigateToPage('szc_优化版.html'); return false;">
+                    🧴 探索护肤好物
+                </a>
+            </div>
+
+            <!-- 学习用品 -->
+            <div class="category-card study">
+                <span class="category-icon">📚</span>
+                <h2 class="category-title">学习用品</h2>
+                <p class="category-description">
+                    高性价比学习装备，助力高效学习生活
+                </p>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        错题本(¥9.9) - 分类索引设计，标签系统快速定位
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        荧光笔(¥12.9) - 6色套装速干配方，粗细双头
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        便携支架(¥19.9) - 多角度调节，防滑底座稳固
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        笔记本(¥8.9) - 80g加厚纸张，无线胶装工艺
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        书签(¥5.9) - 金属材质，精准刻度标记
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        笔筒(¥14.9) - 大容量多格分隔，加重底座
+                    </li>
+                </ul>
+                <a href="zkq122_优化版.html" class="explore-btn" onclick="navigateToPage('zkq122_优化版.html'); return false;">
+                    📚 查看学习神器
+                </a>
+            </div>
+
+            <!-- 宿舍神器 -->
+            <div class="category-card dorm">
+                <span class="category-icon">🏠</span>
+                <h2 class="category-title">宿舍神器</h2>
+                <p class="category-description">
+                    提升宿舍生活品质，营造舒适居住环境
+                </p>
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        多功能收纳盒(¥39.9) - 多层分格设计，垂直利用空间
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        遮光窗帘套装(¥89.9) - 99%遮光率，物理隔热
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        小鞋架(¥59.9) - 4-6层镂空透气，贴合门边设计
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        宿舍小台灯(¥79.9) - LED护眼三档调光，360°可调节
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        床上收纳挂袋(¥45.9) - 床边悬挂设计，多格分区
+                    </li>
+                    <li class="feature-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        折叠洗衣盆(¥129.9) - 硅胶材质可折叠，底部排水
+                    </li>
+                </ul>
+                <a href="郑凯骏122_优化版.html" class="explore-btn" onclick="navigateToPage('郑凯骏122_优化版.html'); return false;">
+                    🏠 发现宿舍好物
+                </a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <h3 class="footer-title">💡 购物小贴士</h3>
+            <p class="footer-text">
+                所有推荐商品均经过实地考察和用户反馈验证，<br>
+                建议按需选购，避免冲动消费。理性消费，快乐大学生活！
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 检查登录状态
+        function checkLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                // 未登录，跳转到登录页
+                navigateToPage('登录.html');
+                return false;
+            }
+            return true;
+        }
+
+        // 退出登录
+        function logout() {
+            sessionStorage.removeItem('isLoggedIn');
+            navigateToPage('登录.html');
+        }
+
+        // 强制跳转函数，解决手机端跳转问题
+        function navigateToPage(filename) {
+            // 如果不是登录页，检查登录状态
+            if (filename !== '登录.html' && !checkLoginStatus()) {
+                return;
+            }
+            
+            // 尝试多种跳转方式
+            try {
+                // 方法1：直接跳转
+                window.location.href = filename;
+            } catch (e) {
+                try {
+                    // 方法2：使用window.open
+                    window.open(filename, '_self');
+                } catch (e2) {
+                    try {
+                        // 方法3：使用location.replace
+                        window.location.replace(filename);
+                    } catch (e3) {
+                        // 方法4：获取当前路径拼接
+                        const currentPath = window.location.pathname;
+                        const pathParts = currentPath.split('/');
+                        pathParts[pathParts.length - 1] = filename;
+                        const newPath = pathParts.join('/');
+                        window.location.href = newPath;
+                    }
+                }
+            }
+        }
+
+        // 为所有链接添加点击事件监听
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面加载时检查登录状态
+            if (!checkLoginStatus()) {
+                return;
+            }
+
+            const links = document.querySelectorAll('a[href$=".html"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    navigateToPage(href);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
